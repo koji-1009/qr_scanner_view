@@ -5,7 +5,7 @@
 [![analyze](https://github.com/koji-1009/qr_scanner_view/actions/workflows/analyze.yml/badge.svg)](https://github.com/koji-1009/qr_scanner_view/actions/workflows/analyze.yml)
 [![build](https://github.com/koji-1009/qr_scanner_view/actions/workflows/build.yml/badge.svg)](https://github.com/koji-1009/qr_scanner_view/actions/workflows/build.yml)
 
-Live camera QR / barcode scanner for Flutter (iOS 13+ / Android 7.0+).
+Live camera QR / barcode scanner for Flutter (iOS 15+ / Android 7.0+).
 
 The native side owns the camera, preview and detector (AVFoundation on iOS, CameraX + ML Kit on Android); only decoded values cross to Dart. The widget owns its controller, requests permission (opt-out with `autoRequestPermission: false`), starts the camera, pauses while the app is in the background and cleans everything up on removal.
 
@@ -19,7 +19,7 @@ QrScannerView(onDetect: (barcode) => print(barcode.value))
 
 ### Setup
 
-- **iOS**: add `NSCameraUsageDescription` to your app's `Info.plist` (the app crashes without it). Minimum iOS 13.0.
+- **iOS**: add `NSCameraUsageDescription` to your app's `Info.plist` (the app crashes without it). Minimum iOS 15.0.
 - **Android**: nothing — `<uses-permission android:name="android.permission.CAMERA" />` is merged in from the plugin manifest, and the plugin requests the permission at runtime. Minimum SDK 24.
 
 With `autoRequestPermission: false` the manifest declaration is still merged in, but the runtime request becomes the app's job on both platforms — see [Owning the permission flow](#owning-the-permission-flow).
@@ -141,7 +141,7 @@ See `example/` for both rules applied.
 | `analyzeImage` | Apple Vision (system) | ML Kit |
 | `setZoom(0.0)` (widest) | the selected lens's widest | the device's widest — may engage the ultra-wide on logical multi-cameras |
 | UPC-A | normalized from EAN-13 (leading 0) | native (ML Kit `UPC_A`) |
-| codabar | live scan iOS 15.4+; `analyzeImage` iOS 15.0+ | supported |
+| codabar | live scan iOS 15.4+ | supported |
 
 A UPC-A symbol is a zero-prefixed EAN-13 (the bars are identical): requesting `upcA` yields 12-digit `upcA` results, while requesting only `ean13` yields the same symbols as 13-digit zero-prefixed `ean13` results — identically on both platforms.
 

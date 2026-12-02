@@ -172,26 +172,20 @@ public class QrScannerViewPlugin: NSObject, FlutterPlugin {
   }
 
   /// Wire code to Vision symbologies; the reverse map is derived from this.
-  /// codabar is iOS 15.0+ in Vision (the live path's AVFoundation type is 15.4+).
-  private static let symbologyMap: [String: [VNBarcodeSymbology]] = {
-    var map: [String: [VNBarcodeSymbology]] = [
-      "qr": [.qr],
-      "aztec": [.aztec],
-      "dataMatrix": [.dataMatrix],
-      "pdf417": [.pdf417],
-      "ean13": [.ean13],
-      "ean8": [.ean8],
-      "upcE": [.upce],
-      "code39": [.code39],
-      "code93": [.code93],
-      "code128": [.code128],
-      "itf": [.itf14, .i2of5],
-    ]
-    if #available(iOS 15.0, *) {
-      map["codabar"] = [.codabar]
-    }
-    return map
-  }()
+  private static let symbologyMap: [String: [VNBarcodeSymbology]] = [
+    "qr": [.qr],
+    "aztec": [.aztec],
+    "dataMatrix": [.dataMatrix],
+    "pdf417": [.pdf417],
+    "ean13": [.ean13],
+    "ean8": [.ean8],
+    "upcE": [.upce],
+    "code39": [.code39],
+    "code93": [.code93],
+    "code128": [.code128],
+    "itf": [.itf14, .i2of5],
+    "codabar": [.codabar],
+  ]
 
   private static let codeMap: [VNBarcodeSymbology: String] = {
     var inverse: [VNBarcodeSymbology: String] = [:]
