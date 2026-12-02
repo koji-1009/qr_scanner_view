@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 - Requires Flutter 3.50.0 / Dart 3.14.0 or later.
 - Raised the iOS minimum to 15.0, matching Flutter 3.50's supported platforms. codabar in `analyzeImage` is now available on every supported iOS version.
