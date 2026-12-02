@@ -39,8 +39,9 @@ Swift (`ios/`).
 
 - Commits follow Conventional Commits 1.0.0
   (https://www.conventionalcommits.org/en/v1.0.0/).
-- The version lives in `pubspec.yaml`, `android/build.gradle.kts` and
-  `CHANGELOG.md`; keep them in agreement and do not bump unless instructed.
+- The version lives in `pubspec.yaml` and `CHANGELOG.md`; keep them in
+  agreement and do not bump unless instructed. `android/build.gradle.kts`
+  keeps the template's `version = "1.0-SNAPSHOT"`; leave it unchanged.
 - `pubspec.lock` is not committed (library package).
 - Comments: only what a maintainer needs — no fix narration, no spec
   references.
