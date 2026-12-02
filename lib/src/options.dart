@@ -2,7 +2,7 @@ import 'dart:ui' show Rect;
 
 import 'package:flutter/foundation.dart';
 
-import 'models.dart';
+import 'package:qr_scanner_view/src/models.dart';
 
 /// Camera lens selection.
 ///

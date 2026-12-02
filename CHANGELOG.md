@@ -5,6 +5,7 @@
 - Requires Flutter 3.50.0 / Dart 3.14.0 or later.
 - Raised the iOS minimum to 15.0, matching Flutter 3.50's supported platforms. codabar in `analyzeImage` is now available on every supported iOS version.
 - Android: updated the build to AGP 9.3.1 / Kotlin 2.4.20 and the dependencies to CameraX 1.7.0 / AndroidX Lifecycle 2.11.1.
+- Adopted stricter analyzer settings (`strict-inference` and additional lint rules) and brought the code in line with them. No API or behavior changes.
 
 ## 1.1.0
 
