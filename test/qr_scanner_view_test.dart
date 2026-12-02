@@ -20,13 +20,12 @@ void main() {
           final encoded = args['params'] as Uint8List;
           creationParams.add(
             const StandardMessageCodec().decodeMessage(
-                  ByteData.view(
-                    encoded.buffer,
-                    encoded.offsetInBytes,
-                    encoded.lengthInBytes,
-                  ),
-                )
-                as Map<Object?, Object?>,
+              ByteData.view(
+                encoded.buffer,
+                encoded.offsetInBytes,
+                encoded.lengthInBytes,
+              ),
+            ) as Map<Object?, Object?>,
           );
           // The texture id UiKitView expects back from 'create'.
           return 0;

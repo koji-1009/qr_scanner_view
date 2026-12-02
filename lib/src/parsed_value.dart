@@ -618,9 +618,8 @@ ParsedValue? _parseVCard(String value) {
         name = _unescapeText(raw);
       case 'N':
         // family;given;additional;prefix;suffix → display order.
-        final parts = _cleanComponents(
-          _splitComponents(raw),
-        ).toList(growable: false);
+        final parts = _cleanComponents(_splitComponents(raw))
+            .toList(growable: false);
         if (parts.length >= 2) {
           fallbackName = '${parts[1]} ${parts[0]}';
         } else if (parts.isNotEmpty) {

@@ -128,34 +128,30 @@ void main() {
     });
 
     test('vCard decodes quoted-printable values and soft line breaks', () {
-      final contact =
-          parse(
-                [
-                  'BEGIN:VCARD',
-                  'VERSION:2.1',
-                  'N;ENCODING=QUOTED-PRINTABLE;CHARSET=UTF-8:=E5=B1=B1=E7=94=B0;=E3=82=B5=',
-                  '=E3=83=A9',
-                  'END:VCARD',
-                ].join('\r\n'),
-              )
-              as ContactValue;
+      final contact = parse(
+        [
+          'BEGIN:VCARD',
+          'VERSION:2.1',
+          'N;ENCODING=QUOTED-PRINTABLE;CHARSET=UTF-8:=E5=B1=B1=E7=94=B0;=E3=82=B5=',
+          '=E3=83=A9',
+          'END:VCARD',
+        ].join('\r\n'),
+      ) as ContactValue;
       expect(contact.name, 'サラ 山田');
     });
 
     test(
       'vCard QP value with a malformed trailing = keeps the next property',
       () {
-        final contact =
-            parse(
-                  [
-                    'BEGIN:VCARD',
-                    'VERSION:2.1',
-                    'NOTE;ENCODING=QUOTED-PRINTABLE:partial=',
-                    'TEL:+123456',
-                    'END:VCARD',
-                  ].join('\r\n'),
-                )
-                as ContactValue;
+        final contact = parse(
+          [
+            'BEGIN:VCARD',
+            'VERSION:2.1',
+            'NOTE;ENCODING=QUOTED-PRINTABLE:partial=',
+            'TEL:+123456',
+            'END:VCARD',
+          ].join('\r\n'),
+        ) as ContactValue;
         expect(contact.phones, ['+123456']);
       },
     );
@@ -189,17 +185,17 @@ void main() {
     });
 
     test('invalid dates parse as null fields', () {
-      final event =
-          parse('BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20261301T000000\nEND:VEVENT')
-              as CalendarEventValue;
+      final event = parse(
+        'BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20261301T000000\nEND:VEVENT',
+      ) as CalendarEventValue;
       expect(event.summary, 'x');
       expect(event.start, isNull);
     });
 
     test('calendar-impossible dates parse as null instead of rolling over', () {
-      final event =
-          parse('BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20260230T000000\nEND:VEVENT')
-              as CalendarEventValue;
+      final event = parse(
+        'BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20260230T000000\nEND:VEVENT',
+      ) as CalendarEventValue;
       expect(event.start, isNull);
     });
 
