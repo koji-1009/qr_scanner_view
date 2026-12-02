@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_scanner_view/qr_scanner_view.dart';
 
 void main() => runApp(const ExampleApp());
@@ -13,7 +13,7 @@ class ExampleApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'qr_scanner_view example',
-      theme: ThemeData.dark(useMaterial3: true),
+      theme: ThemeData.dark(),
       home: const ScannerPage(),
     );
   }
