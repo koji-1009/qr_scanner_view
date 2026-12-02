@@ -37,8 +37,9 @@ void main() {
       );
 
       expect(received.method, 'analyzeImage');
-      expect(received.arguments['path'], '/tmp/image.png');
-      expect(received.arguments['formats'], unorderedEquals(['qr', 'ean13']));
+      final arguments = received.arguments as Map<Object?, Object?>;
+      expect(arguments['path'], '/tmp/image.png');
+      expect(arguments['formats'], unorderedEquals(['qr', 'ean13']));
       expect(barcodes, hasLength(1));
       expect(barcodes.single.value, 'hello');
       expect(barcodes.single.format, BarcodeFormat.qr);

@@ -5,7 +5,7 @@ import 'dart:convert' show utf8;
 
 import 'package:flutter/foundation.dart';
 
-import 'models.dart';
+import 'package:qr_scanner_view/src/models.dart';
 
 /// Structured interpretation of a [Barcode.value].
 ///

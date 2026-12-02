@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show immutable, setEquals;
 import 'package:flutter/services.dart';
 
-import 'models.dart';
-import 'options.dart';
-import 'validation.dart';
-import 'wire.dart';
+import 'package:qr_scanner_view/src/models.dart';
+import 'package:qr_scanner_view/src/options.dart';
+import 'package:qr_scanner_view/src/validation.dart';
+import 'package:qr_scanner_view/src/wire.dart';
 
 /// Lifecycle / permission state of a scanner.
 ///
@@ -408,15 +408,17 @@ class QrScannerController {
   Future<Barcode?> scanOnce({Duration? timeout}) async {
     // Subscribe before starting so a detection arriving while start() is in
     // flight is not lost; ignore() silences the abandoned future on timeout.
-    final first = frames.first;
+    // The stream closing on dispose resolves it to null.
+    final first = frames.cast<List<Barcode>?>().firstWhere(
+      (_) => true,
+      orElse: () => null,
+    );
     first.ignore();
     try {
       await start();
       final frame = await (timeout == null ? first : first.timeout(timeout));
-      return _selectOnceTarget(frame);
+      return frame == null ? null : _selectOnceTarget(frame);
     } on TimeoutException {
-      return null;
-    } on StateError {
       return null;
     } finally {
       await stop();

@@ -3,7 +3,7 @@
 import 'dart:collection' show UnmodifiableListView;
 import 'dart:ui' show Offset, Rect;
 
-import 'models.dart';
+import 'package:qr_scanner_view/src/models.dart';
 
 /// Plugin namespace: the plugin-level channel name, the registered platform
 /// view type and the per-view channel prefix. Must match both native sides.

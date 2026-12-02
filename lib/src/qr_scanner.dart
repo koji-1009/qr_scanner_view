@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
-import 'models.dart';
-import 'wire.dart';
+import 'package:qr_scanner_view/src/models.dart';
+import 'package:qr_scanner_view/src/wire.dart';
 
 /// Camera permission status, queryable without starting the camera.
 enum CameraPermissionStatus {

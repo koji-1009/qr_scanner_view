@@ -6,11 +6,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import 'models.dart';
-import 'options.dart';
-import 'qr_scanner_controller.dart';
-import 'validation.dart';
-import 'wire.dart';
+import 'package:qr_scanner_view/src/models.dart';
+import 'package:qr_scanner_view/src/options.dart';
+import 'package:qr_scanner_view/src/qr_scanner_controller.dart';
+import 'package:qr_scanner_view/src/validation.dart';
+import 'package:qr_scanner_view/src/wire.dart';
 
 /// Live camera preview that scans QR codes and barcodes.
 ///
@@ -276,7 +276,7 @@ class _QrScannerViewState extends State<QrScannerView> {
 
   @override
   Widget build(BuildContext context) {
-    final Widget view = switch (defaultTargetPlatform) {
+    final view = switch (defaultTargetPlatform) {
       .iOS => UiKitView(
         viewType: kViewType,
         creationParams: _creationParams,
