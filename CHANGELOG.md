@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Requires Flutter 3.50.0 / Dart 3.14.0 or later.
+- Raised the iOS minimum to 15.0, matching Flutter 3.50's supported platforms. codabar in `analyzeImage` is now available on every supported iOS version.
+- Android: updated the build to AGP 9.3.1 / Kotlin 2.4.20 and the dependencies to CameraX 1.7.0 / AndroidX Lifecycle 2.11.1.
+
 ## 1.1.0
 
 - Added `QrScannerView.autoRequestPermission` (default `true`, unchanged behavior). Setting it to `false` keeps the camera-permission request entirely in the app: the view never prompts, and starting without the permission reports the new `ScannerState.permissionUnhandled` instead. Call `start()` again once the app has obtained the permission — the view does not watch for the grant.
